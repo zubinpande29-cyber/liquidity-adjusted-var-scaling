@@ -1,0 +1,70 @@
+Data: 2007-01-03 to 2026-08-31, 4946 trading days
+
+== var_scaling_gap ==
+ticker                 window   n1  var1d  var10_sqrt  var10_direct  gap_pct  var10_direct_demeaned  gap_demeaned_pct
+   SPY   GFC 2008-09..2009-06  209  0.081       0.257         0.250    2.917                  0.235             9.426
+   SPY COVID 2020-02..2020-06  104  0.100       0.316         0.256   23.285                  0.253            24.791
+   SPY              Calm 2017  251  0.014       0.043         0.016  168.847                  0.024            80.394
+   SPY            Full sample 4945  0.037       0.115         0.111    4.427                  0.115             0.655
+   IWM   GFC 2008-09..2009-06  209  0.086       0.271         0.282   -4.088                  0.265             2.072
+   IWM COVID 2020-02..2020-06  104  0.117       0.369         0.376   -1.904                  0.366             0.859
+   IWM              Calm 2017  251  0.018       0.058         0.039   49.203                  0.044            30.967
+   IWM            Full sample 4945  0.042       0.132         0.138   -4.400                  0.141            -6.576
+   XBI   GFC 2008-09..2009-06  209  0.056       0.176         0.201  -12.327                  0.190            -7.119
+   XBI COVID 2020-02..2020-06  104  0.112       0.354         0.339    4.638                  0.361            -1.731
+   XBI              Calm 2017  251  0.035       0.112         0.052  115.834                  0.066            68.844
+   XBI            Full sample 4945  0.051       0.162         0.167   -2.936                  0.172            -5.696
+
+== diagnostics ==
+ticker  ac1_full  ac1_sq_full  VR10_full  VR10_z  VR10_2017  VR10_2017_z  ac1_gfc  ac1_covid
+   SPY    -0.103        0.272      0.764  -2.008      0.649       -1.619   -0.118     -0.345
+   IWM    -0.076        0.289      0.852  -1.561      0.763       -1.177   -0.127     -0.193
+   XBI    -0.033        0.184      0.906  -1.448      0.789       -0.996   -0.079     -0.212
+
+== liquidity_addon ==
+ticker                         window  mean_full_spread_bps  addon_usd  addon_pct_of_sqrtVaR10
+   SPY           GFC 2008-09..2009-06                79.867 19,966.721                   1.554
+   SPY         COVID 2020-02..2020-06                69.443 17,360.660                   1.098
+   SPY                      Calm 2017                10.774  2,693.597                   1.255
+   SPY           Full: average spread                26.094  6,523.562                   1.130
+   SPY Full: 95th pct (stress) spread                61.188 15,297.035                   2.650
+   IWM           GFC 2008-09..2009-06               100.418 25,104.548                   1.855
+   IWM         COVID 2020-02..2020-06                85.754 21,438.409                   1.162
+   IWM                      Calm 2017                20.777  5,194.190                   1.788
+   IWM           Full: average spread                39.940  9,984.949                   1.518
+   IWM Full: 95th pct (stress) spread                86.201 21,550.176                   3.277
+   XBI           GFC 2008-09..2009-06                67.134 16,783.576                   1.902
+   XBI         COVID 2020-02..2020-06                86.491 21,622.708                   1.221
+   XBI                      Calm 2017                49.251 12,312.772                   2.195
+   XBI           Full: average spread                56.219 14,054.681                   1.730
+   XBI Full: 95th pct (stress) spread               111.168 27,791.972                   3.421
+
+== liquidation_horizon ==
+ticker        adv_basis  adv_usd_m               position  position_usd_m  days_to_liquidate  var_1d_pct  horizon_var_pct  horizon_var_usd_m
+   SPY   ADV recent 60d 37,824.807           $5M position           5.000                  1       3.651            3.651              0.183
+   SPY   ADV recent 60d 37,824.807 position = 100% of ADV      37,824.807                  5       3.651            8.164          3,087.962
+   SPY   ADV recent 60d 37,824.807  position = 20% of ADV       7,564.961                  1       3.651            3.651            276.196
+   SPY  ADV full sample 24,013.917           $5M position           5.000                  1       3.651            3.651              0.183
+   SPY  ADV full sample 24,013.917 position = 100% of ADV      24,013.917                  5       3.651            8.164          1,960.461
+   SPY  ADV full sample 24,013.917  position = 20% of ADV       4,802.783                  1       3.651            3.651            175.349
+   SPY ADV COVID window 37,545.050           $5M position           5.000                  1       3.651            3.651              0.183
+   SPY ADV COVID window 37,545.050 position = 100% of ADV      37,545.050                  5       3.651            8.164          3,065.123
+   SPY ADV COVID window 37,545.050  position = 20% of ADV       7,509.010                  1       3.651            3.651            274.153
+   IWM   ADV recent 60d  6,672.654           $5M position           5.000                  1       4.159            4.159              0.208
+   IWM   ADV recent 60d  6,672.654 position = 100% of ADV       6,672.654                  5       4.159            9.300            620.566
+   IWM   ADV recent 60d  6,672.654  position = 20% of ADV       1,334.531                  1       4.159            4.159             55.505
+   IWM  ADV full sample  4,424.317           $5M position           5.000                  1       4.159            4.159              0.208
+   IWM  ADV full sample  4,424.317 position = 100% of ADV       4,424.317                  5       4.159            9.300            411.468
+   IWM  ADV full sample  4,424.317  position = 20% of ADV         884.863                  1       4.159            4.159             36.803
+   IWM ADV COVID window  4,830.784           $5M position           5.000                  1       4.159            4.159              0.208
+   IWM ADV COVID window  4,830.784 position = 100% of ADV       4,830.784                  5       4.159            9.300            449.270
+   IWM ADV COVID window  4,830.784  position = 20% of ADV         966.157                  1       4.159            4.159             40.184
+   XBI   ADV recent 60d  1,381.565           $5M position           5.000                  1       5.139            5.139              0.257
+   XBI   ADV recent 60d  1,381.565 position = 100% of ADV       1,381.565                  5       5.139           11.490            158.746
+   XBI   ADV recent 60d  1,381.565  position = 20% of ADV         276.313                  1       5.139            5.139             14.199
+   XBI  ADV full sample    398.551           $5M position           5.000                  1       5.139            5.139              0.257
+   XBI  ADV full sample    398.551 position = 100% of ADV         398.551                  5       5.139           11.490             45.795
+   XBI  ADV full sample    398.551  position = 20% of ADV          79.710                  1       5.139            5.139              4.096
+   XBI ADV COVID window    689.176           $5M position           5.000                  1       5.139            5.139              0.257
+   XBI ADV COVID window    689.176 position = 100% of ADV         689.176                  5       5.139           11.490             79.188
+   XBI ADV COVID window    689.176  position = 20% of ADV         137.835                  1       5.139            5.139              7.083
